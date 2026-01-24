@@ -1,0 +1,20 @@
+{
+  "input_video": "test_video.mp4",
+  "clips": [
+    {
+      "start": "00:00:05",
+      "end": "00:00:15",
+      "output": "clip_intro.mp4"
+    },
+    {
+      "start": "00:00:30",
+      "end": "00:00:45",
+      "output": "clip_middle.mp4"
+    },
+    {
+      "start": "00:01:00",
+      "end": "00:01:20",
+      "output": "clip_chorus.mp4"
+    }
+  ]
+}

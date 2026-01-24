@@ -1,0 +1,30 @@
+{
+  "input_video": "podcast_episode.mp4",
+  "clips": [
+    {
+      "start": "00:03:20",
+      "end": "00:03:45",
+      "output": "funny_moment_1.mp4"
+    },
+    {
+      "start": "00:12:30",
+      "end": "00:13:00",
+      "output": "insightful_quote.mp4"
+    },
+    {
+      "start": "00:25:15",
+      "end": "00:25:40",
+      "output": "controversial_take.mp4"
+    },
+    {
+      "start": "00:38:50",
+      "end": "00:39:20",
+      "output": "life_advice.mp4"
+    },
+    {
+      "start": "00:45:10",
+      "end": "00:45:30",
+      "output": "closing_thoughts.mp4"
+    }
+  ]
+}

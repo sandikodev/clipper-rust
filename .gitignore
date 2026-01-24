@@ -1,0 +1,41 @@
+# Ignore build artifacts
+/target/
+Cargo.lock
+
+# Ignore environment files
+.env
+.env.local
+.env.production
+
+# Ignore temporary files
+*.tmp
+*.temp
+gemini_request.json
+
+# Ignore downloaded videos
+video.*
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.webm
+
+# Ignore generated clips
+viral_clip_*.mp4
+clip_*.mp4
+
+# Ignore logs
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Ignore test artifacts
+/tests/output/

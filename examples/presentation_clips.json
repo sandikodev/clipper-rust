@@ -1,0 +1,25 @@
+{
+  "input_video": "presentation.mp4",
+  "clips": [
+    {
+      "start": "00:00:30",
+      "end": "00:00:50",
+      "output": "intro_highlight.mp4"
+    },
+    {
+      "start": "00:02:15",
+      "end": "00:02:40",
+      "output": "key_point_1.mp4"
+    },
+    {
+      "start": "00:05:30",
+      "end": "00:06:00",
+      "output": "key_point_2.mp4"
+    },
+    {
+      "start": "00:08:45",
+      "end": "00:09:15",
+      "output": "conclusion.mp4"
+    }
+  ]
+}

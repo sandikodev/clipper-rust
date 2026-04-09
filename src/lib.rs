@@ -47,14 +47,28 @@ pub async fn download_video(url: &str) -> Result<String, Box<dyn std::error::Err
         .args(["-f", "best[height<=720]", "-o", "video.%(ext)s", url])
         .output()?;
     if !output.status.success() {
-        return Err(format!("Failed to download: {}", String::from_utf8_lossy(&output.stderr)).into());
+        return Err(format!(
+            "Failed to download: {}",
+            String::from_utf8_lossy(&output.stderr)
+        )
+        .into());
     }
     Ok("video.mp4".to_string())
 }
 
-pub async fn get_video_duration(file: &str) -> Result<f64, Box<dyn std::error::Error + Send + Sync>> {
+pub async fn get_video_duration(
+    file: &str,
+) -> Result<f64, Box<dyn std::error::Error + Send + Sync>> {
     let output = Command::new("ffprobe")
-        .args(["-v", "quiet", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", file])
+        .args([
+            "-v",
+            "quiet",
+            "-show_entries",
+            "format=duration",
+            "-of",
+            "default=noprint_wrappers=1:nokey=1",
+            file,
+        ])
         .output()?;
     Ok(String::from_utf8_lossy(&output.stdout).trim().parse()?)
 }
@@ -98,7 +112,11 @@ Focus on moments that would be most engaging for social media.",
     fs::remove_file(&temp_file).await.ok();
 
     if !output.status.success() {
-        return Err(format!("Gemini API error: {}", String::from_utf8_lossy(&output.stderr)).into());
+        return Err(format!(
+            "Gemini API error: {}",
+            String::from_utf8_lossy(&output.stderr)
+        )
+        .into());
     }
 
     let response_text = String::from_utf8_lossy(&output.stdout);
@@ -115,11 +133,16 @@ pub async fn process_clips(config: &ClipConfig) -> Vec<(String, bool)> {
     for clip in &config.clips {
         let output = Command::new("ffmpeg")
             .args([
-                "-i", &config.input_video,
-                "-ss", &clip.start,
-                "-to", &clip.end,
-                "-c", "copy",
-                "-avoid_negative_ts", "make_zero",
+                "-i",
+                &config.input_video,
+                "-ss",
+                &clip.start,
+                "-to",
+                &clip.end,
+                "-c",
+                "copy",
+                "-avoid_negative_ts",
+                "make_zero",
                 &clip.output,
                 "-y",
             ])

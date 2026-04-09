@@ -41,7 +41,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         serde_json::from_str(&config_content)?
     };
 
-    println!("🎬 Processing {} clips from {}", config.clips.len(), config.input_video);
+    println!(
+        "🎬 Processing {} clips from {}",
+        config.clips.len(),
+        config.input_video
+    );
 
     let results = process_clips(&config).await;
     for (output, success) in results {

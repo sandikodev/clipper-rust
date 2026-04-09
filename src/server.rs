@@ -56,30 +56,39 @@ async fn health() -> impl IntoResponse {
 async fn analyze(Json(req): Json<AnalyzeRequest>) -> impl IntoResponse {
     let info = match get_video_info(&req.url).await {
         Ok(v) => v,
-        Err(e) => return (
-            StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({ "error": e.to_string() })),
-        ),
+        Err(e) => {
+            return (
+                StatusCode::BAD_GATEWAY,
+                Json(serde_json::json!({ "error": e.to_string() })),
+            )
+        }
     };
 
     let video_file = match download_video(&req.url).await {
         Ok(v) => v,
-        Err(e) => return (
-            StatusCode::BAD_GATEWAY,
-            Json(serde_json::json!({ "error": e.to_string() })),
-        ),
+        Err(e) => {
+            return (
+                StatusCode::BAD_GATEWAY,
+                Json(serde_json::json!({ "error": e.to_string() })),
+            )
+        }
     };
 
     let duration = match get_video_duration(&video_file).await {
         Ok(v) => v,
-        Err(e) => return (
-            StatusCode::INTERNAL_SERVER_ERROR,
-            Json(serde_json::json!({ "error": e.to_string() })),
-        ),
+        Err(e) => {
+            return (
+                StatusCode::INTERNAL_SERVER_ERROR,
+                Json(serde_json::json!({ "error": e.to_string() })),
+            )
+        }
     };
 
     match analyze_with_gemini(&info, duration, &req.gemini_api_key).await {
-        Ok(config) => (StatusCode::OK, Json(serde_json::json!({ "config": config }))),
+        Ok(config) => (
+            StatusCode::OK,
+            Json(serde_json::json!({ "config": config })),
+        ),
         Err(e) => (
             StatusCode::BAD_GATEWAY,
             Json(serde_json::json!({ "error": e.to_string() })),
@@ -93,7 +102,10 @@ async fn clip(Json(req): Json<ClipRequest>) -> impl IntoResponse {
         .into_iter()
         .map(|(output, success)| ClipResult { output, success })
         .collect();
-    (StatusCode::OK, Json(serde_json::json!({ "results": results })))
+    (
+        StatusCode::OK,
+        Json(serde_json::json!({ "results": results })),
+    )
 }
 
 // ── Main ──────────────────────────────────────────────────────────────────────

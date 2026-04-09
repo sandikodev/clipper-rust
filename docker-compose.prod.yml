@@ -1,0 +1,53 @@
+# docker-compose.prod.yml — Production overrides
+#
+# Digunakan bersama docker-compose.yml untuk production deployment.
+# Contoh penggunaan:
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Mendukung beberapa reverse proxy — pilih salah satu sesuai setup kamu:
+#
+# ── Opsi A: nginx-proxy (jwilder/nginx-proxy) ─────────────────────────────────
+#   Set VIRTUAL_HOST dan LETSENCRYPT_HOST di environment.
+#   Pastikan nginx-proxy dan acme-companion berjalan di network yang sama.
+#
+# ── Opsi B: Traefik ───────────────────────────────────────────────────────────
+#   Uncomment labels traefik di bawah.
+#   Pastikan Traefik berjalan dengan Docker provider enabled.
+#
+# ── Opsi C: Cloudflare Tunnel ─────────────────────────────────────────────────
+#   Tidak perlu expose port. Jalankan cloudflared di host atau container terpisah.
+#   cloudflared tunnel --url http://clipper-engine:8080
+#
+# ── Opsi D: Manual nginx/Apache ───────────────────────────────────────────────
+#   Expose port dan konfigurasi ProxyPass di nginx/Apache config host.
+
+services:
+  clipper:
+    # Jangan expose port langsung ke host di production — biarkan reverse proxy yang handle
+    ports: !reset []
+
+    environment:
+      PORT: 8080
+
+      # ── nginx-proxy (Opsi A) ───────────────────────────────────────────────
+      # Uncomment dan isi sesuai domain kamu:
+      # VIRTUAL_HOST: clipper-api.yourdomain.com
+      # VIRTUAL_PORT: 8080
+      # LETSENCRYPT_HOST: clipper-api.yourdomain.com
+      # LETSENCRYPT_EMAIL: admin@yourdomain.com
+
+    # ── Traefik labels (Opsi B) ───────────────────────────────────────────────
+    # Uncomment jika pakai Traefik:
+    # labels:
+    #   - "traefik.enable=true"
+    #   - "traefik.http.routers.clipper.rule=Host(`clipper-api.yourdomain.com`)"
+    #   - "traefik.http.routers.clipper.entrypoints=websecure"
+    #   - "traefik.http.routers.clipper.tls.certresolver=letsencrypt"
+    #   - "traefik.http.services.clipper.loadbalancer.server.port=8080"
+
+    networks:
+      - proxy  # Shared network dengan reverse proxy
+
+networks:
+  proxy:
+    external: true  # Network ini dibuat oleh nginx-proxy atau Traefik

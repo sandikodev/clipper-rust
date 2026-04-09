@@ -1,0 +1,33 @@
+# docker-compose.yml — Clipper Engine
+#
+# Untuk development lokal, jalankan:
+#   docker compose up
+#
+# Untuk production dengan nginx-proxy (reverse proxy otomatis via Docker labels):
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d
+#
+# Environment variables:
+#   PORT            — port yang di-listen server (default: 8080)
+#   GEMINI_API_KEY  — tidak dipakai di server mode (BYOK via request body)
+#
+# Output clips disimpan di volume ./workspace agar persist setelah container restart.
+
+services:
+  clipper:
+    build: .
+    container_name: clipper-engine
+    ports:
+      # Host:Container — ubah host port jika 8080 sudah dipakai
+      - "8080:8080"
+    environment:
+      PORT: 8080
+    volumes:
+      # Persist output clips di luar container
+      - ./workspace:/workspace
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
